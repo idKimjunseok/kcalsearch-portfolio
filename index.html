@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Nutrition Tracker — Portfolio</title>
+<title>KcalSearch — AI Nutrition Tracker Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -26,6 +26,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-
 .hero-badge .dot{width:6px;height:6px;background:var(--green);border-radius:50%}
 .hero h1{font-size:clamp(36px,5.5vw,58px);font-weight:600;letter-spacing:-.025em;line-height:1.1;margin-bottom:18px}
 .hero h1 .accent{color:var(--green)}
+.hero-tagline{font-size:20px;font-weight:500;color:var(--green-mid);margin:-6px 0 18px}
 .hero-sub{font-size:17px;color:var(--muted);max-width:540px;margin:0 auto 12px;line-height:1.65}
 .hero-desc{font-size:14px;color:var(--muted-light);max-width:500px;margin:0 auto 36px;line-height:1.7}
 .hero-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
@@ -246,11 +247,16 @@ footer a{color:var(--green);text-decoration:none}
 <!-- HERO -->
 <div class="hero">
   <div class="hero-badge"><span class="dot"></span>Side Project · 2025–2026</div>
-  <h1>AI Nutrition<br><span class="accent">Tracker</span></h1>
+  <h1>Kcal<span class="accent">Search</span></h1>
+  <p class="hero-tagline">AI Nutrition Tracker</p>
   <p class="hero-sub">음식 사진 한 장으로 칼로리와 영양소를 분석하는<br>Android 앱 + FastAPI AI 백엔드</p>
   <p class="hero-desc">Jetpack Compose · Clean Architecture · Multi-Module Android 앱과<br>Gemini · Claude를 asyncio.gather로 병렬 호출하는 FastAPI 서버</p>
   <div class="hero-links">
-    <a href="https://github.com/idKimjunseok/KcalSearch" class="btn btn-primary" target="_blank">
+    <a href="https://play.google.com/store/apps/details?id=com.black.kcalsearch" class="btn btn-primary" target="_blank">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5z"/></svg>
+      Google Play
+    </a>
+    <a href="https://github.com/idKimjunseok/KcalSearch" class="btn btn-outline" target="_blank">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.37.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.13 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
       Android App
     </a>
@@ -319,7 +325,7 @@ footer a{color:var(--green);text-decoration:none}
   <div class="section-header">
     <p class="section-label">Android App</p>
     <h2 class="section-title">앱 주요 기능</h2>
-    <p class="section-desc">5개 영역의 핵심 기능을 Compose 화면 단위로 구현했습니다.</p>
+    <p class="section-desc">6개 영역의 핵심 기능을 Compose 화면 단위로 구현했습니다.</p>
   </div>
   <div class="features-grid">
     <div class="feature-card">
@@ -348,7 +354,7 @@ footer a{color:var(--green);text-decoration:none}
         <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
       </div>
       <h3>프로필 · 권장 칼로리</h3>
-      <p>나이 · 성별 · 키 · 몸무게를 입력하면 서버 Harris–Benedict 공식으로 개인 권장 칼로리를 산출합니다. 서버 호출은 fire-and-forget으로 처리합니다.</p>
+      <p>나이 · 성별 · 키 · 몸무게를 입력하면 Gemini와 Claude가 추정한 권장 칼로리의 평균값을 제공합니다. 서버 호출은 fire-and-forget으로 처리합니다.</p>
     </div>
     <div class="feature-card">
       <div class="feature-icon">
@@ -792,13 +798,14 @@ footer a{color:var(--green);text-decoration:none}
         <div style="padding-left:12px">├── <span style="font-weight:600">main.py</span> <span style="color:var(--muted-light)">— FastAPI 진입점</span></div>
         <div style="padding-left:12px">└── app/</div>
         <div style="padding-left:28px">├── <span style="color:var(--blue-dark);font-weight:600">api/</span></div>
-        <div style="padding-left:44px">└── endpoints.py <span style="color:var(--muted-light)">— 라우터 (4개)</span></div>
+        <div style="padding-left:44px">└── endpoints.py <span style="color:var(--muted-light)">— 라우터 (5개)</span></div>
         <div style="padding-left:28px">├── <span style="color:var(--green);font-weight:600">core/</span></div>
         <div style="padding-left:44px">└── config.py · security.py · rate_limit.py <span style="color:var(--muted-light)">— 환경변수·인증·Rate Limit</span></div>
         <div style="padding-left:28px">├── <span style="color:var(--amber-dark);font-weight:600">models/</span></div>
         <div style="padding-left:44px">└── schemas.py <span style="color:var(--muted-light)">— Pydantic 모델</span></div>
         <div style="padding-left:28px">├── <span style="color:var(--green);font-weight:600">services/</span></div>
         <div style="padding-left:44px">├── nutrition_service.py <span style="color:var(--muted-light)">— 오케스트레이션</span></div>
+        <div style="padding-left:44px">├── feedback_service.py <span style="color:var(--muted-light)">— 피드백 메일 발송 (Resend)</span></div>
         <div style="padding-left:44px">├── i18n.py <span style="color:var(--muted-light)">— 언어 판별·다국어 메시지</span></div>
         <div style="padding-left:44px">├── parsing.py <span style="color:var(--muted-light)">— LLM 응답 파싱</span></div>
         <div style="padding-left:44px">├── providers/ <span style="color:var(--muted-light)">— common.py · gemini.py · claude.py</span></div>
@@ -987,8 +994,8 @@ footer a{color:var(--green);text-decoration:none}
         </div>
         <div class="vflow-arrow"></div>
         <div class="vflow-node">
-          <div class="node-title">Harris–Benedict 공식</div>
-          <div class="node-sub">BMR 계산 (나이·성별·체중·키)</div>
+          <div class="node-title">Gemini · Claude 병렬 추정</div>
+          <div class="node-sub">asyncio.gather() → 두 결과의 평균값</div>
         </div>
         <div class="vflow-arrow"></div>
         <div class="vflow-node green">
@@ -1046,12 +1053,25 @@ footer a{color:var(--green);text-decoration:none}
       <span class="method get">GET</span>
       <div>
         <div class="endpoint-path">/v1/recommend-daily-calories</div>
-        <div class="endpoint-desc">나이·성별·체중·키 기반 Harris–Benedict 공식으로 하루 권장 칼로리 계산.</div>
+        <div class="endpoint-desc">나이·성별·체중·키를 바탕으로 Gemini와 Claude가 추정한 하루 권장 칼로리의 평균값 반환.</div>
         <div class="endpoint-params">
           <span class="param-chip">age: int (필수, 1~120)</span>
           <span class="param-chip">gender: male|female (필수)</span>
           <span class="param-chip">weightKg: float (선택)</span>
           <span class="param-chip">heightCm: float (선택)</span>
+        </div>
+      </div>
+    </div>
+    <div class="endpoint">
+      <span class="method post">POST</span>
+      <div>
+        <div class="endpoint-path">/v1/feedback</div>
+        <div class="endpoint-desc">앱에서 보낸 사용자 피드백을 Resend API로 지정된 이메일에 전송.</div>
+        <div class="endpoint-params">
+          <span class="param-chip">Content-Type: application/json</span>
+          <span class="param-chip">message: string (필수, 1~4000자)</span>
+          <span class="param-chip">X-API-Key: string</span>
+          <span class="param-chip">→ 204 No Content</span>
         </div>
       </div>
     </div>
@@ -1256,6 +1276,7 @@ footer a{color:var(--green);text-decoration:none}
 
 <footer>
   <p>
+    <a href="https://play.google.com/store/apps/details?id=com.black.kcalsearch" target="_blank">Google Play</a> ·
     <a href="https://github.com/idKimjunseok/KcalSearch" target="_blank">Android App</a> ·
     <a href="https://github.com/idKimjunseok/ai-nutrition-server" target="_blank">AI Server</a> ·
     <a href="https://ai-nutrition-server-production-618a.up.railway.app/docs" target="_blank">Live API Docs</a>
